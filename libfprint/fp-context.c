@@ -467,6 +467,33 @@ fp_context_enumerate (FpContext *context)
         }
     }
 
+  /* Handle platform devices with a stable sysfs registration path. */
+  for (i = 0; i < priv->drivers->len; i++)
+    {
+      GType driver = g_array_index (priv->drivers, GType, i);
+      g_autoptr(FpDeviceClass) cls = g_type_class_ref (driver);
+      const FpIdEntry *entry;
+
+      if (cls->type != FP_DEVICE_TYPE_PLATFORM)
+        continue;
+
+      for (entry = cls->id_table; entry->platform_path; entry++)
+        {
+          if (!g_file_test (entry->platform_path, G_FILE_TEST_EXISTS))
+            continue;
+
+          g_debug ("Found platform device: %s", entry->platform_path);
+          priv->pending_devices++;
+          g_async_initable_new_async (driver,
+                                      G_PRIORITY_LOW,
+                                      priv->cancellable,
+                                      async_device_init_done_cb,
+                                      context,
+                                      "fpi-driver-data", entry->driver_data,
+                                      NULL);
+        }
+    }
+
 
 #ifdef HAVE_UDEV
   {

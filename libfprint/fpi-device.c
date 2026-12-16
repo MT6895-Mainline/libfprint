@@ -1320,6 +1320,7 @@ fpi_device_close_complete (FpDevice *device, GError *error)
 
     case FP_DEVICE_TYPE_VIRTUAL:
     case FP_DEVICE_TYPE_UDEV:
+    case FP_DEVICE_TYPE_PLATFORM:
       break;
 
     default:
@@ -1891,6 +1892,7 @@ fpi_device_configure_wakeup (FpDevice *device, gboolean enabled)
 
     case FP_DEVICE_TYPE_VIRTUAL:
     case FP_DEVICE_TYPE_UDEV:
+    case FP_DEVICE_TYPE_PLATFORM:
       break;
 
     default:

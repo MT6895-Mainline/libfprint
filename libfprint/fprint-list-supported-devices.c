@@ -93,6 +93,7 @@ insert_drivers (GList **usb_list, GList **spi_list)
           break;
 
         case FP_DEVICE_TYPE_VIRTUAL:
+        case FP_DEVICE_TYPE_PLATFORM:
         default:
           break;
         }

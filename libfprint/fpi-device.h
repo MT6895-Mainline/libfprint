@@ -41,6 +41,7 @@ typedef enum {
  * @pid: The USB product ID (for USB devices)
  * @vid: The USB vendor ID (for USB devices)
  * @virtual_envvar: Environment variable name (for virtual devices)
+ * @platform_path: Sysfs path of a platform device (for platform devices)
  * @driver_data: Optional driver-specific data, defaults to 0
  * @udev_types: Subtypes for udev-based devices
  * @spi_acpi_id: ACPI ID (for SPI devices)
@@ -62,6 +63,7 @@ struct _FpIdEntry
       guint vid;
     };
     const gchar *virtual_envvar;
+    const gchar *platform_path;
     struct
     {
       FpiDeviceUdevSubtypeFlags udev_types;

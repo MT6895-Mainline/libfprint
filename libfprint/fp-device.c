@@ -856,6 +856,7 @@ fp_device_open (FpDevice           *device,
 
     case FP_DEVICE_TYPE_VIRTUAL:
     case FP_DEVICE_TYPE_UDEV:
+    case FP_DEVICE_TYPE_PLATFORM:
       break;
 
     default:

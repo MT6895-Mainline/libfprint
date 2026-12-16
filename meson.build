@@ -143,6 +143,7 @@ drivers_info = {
     'goodixmoc': {},
     'nb1010': {},
     'fpcmoc': {},
+    'fpc1022': {},
     'realtek': {},
     'focaltech_moc': {},
     'mafpmoc': {},
